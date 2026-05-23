@@ -1,0 +1,70 @@
+{
+  "filter_note": "排除 crime_category in ['其他', '多個類別']",
+  "n_removed": 90065,
+  "n_removed_pct": 45.0,
+  "M1": {
+    "n": 109871,
+    "r2": 0.3251,
+    "coefs": {
+      "SixCities": {
+        "coef": 0.0,
+        "p": null,
+        "stars": "(ref)"
+      },
+      "North_NonSix": {
+        "coef": -0.0411,
+        "p": 0.1821,
+        "stars": ""
+      },
+      "Central_NonSix": {
+        "coef": -0.0238,
+        "p": 0.5101,
+        "stars": ""
+      },
+      "South_NonSix": {
+        "coef": 0.0605,
+        "p": 0.0305,
+        "stars": "**"
+      },
+      "East": {
+        "coef": -0.0145,
+        "p": 0.7383,
+        "stars": ""
+      },
+      "Islands": {
+        "coef": 0.0477,
+        "p": 0.3103,
+        "stars": ""
+      }
+    }
+  },
+  "M3": {
+    "n": 105117,
+    "r2": 0.3808,
+    "elig_main": -0.5174,
+    "elig_main_p": 0.0,
+    "did": -0.4007,
+    "did_p": 0.0,
+    "did_ci": [
+      -0.5729,
+      -0.2286
+    ],
+    "did_pct": -33.0
+  },
+  "M4": {
+    "n": 109871,
+    "r2": 0.4655,
+    "def_count": -0.0048,
+    "def_count_p": 0.5516,
+    "panel_dummy": 1.1231,
+    "panel_dummy_p": 0.0
+  },
+  "M5": {
+    "n": 35070,
+    "r2": 0.4415,
+    "any_ntu": 0.0514,
+    "any_ntu_p": 0.0986,
+    "any_nccu": 0.0476,
+    "any_nccu_p": 0.1342
+  }
+}

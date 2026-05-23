@@ -1,0 +1,73 @@
+{
+  "sample": "通常程序（訴字），排除程序性，保留 sent=0，dep=log(sent+1)",
+  "N_full": 124218,
+  "N_did": 110551,
+  "N_school": 40240,
+  "M1": {
+    "n": 124218,
+    "r2": 0.3236,
+    "coefs": {
+      "SixCities": {
+        "coef": 0.0,
+        "p": null,
+        "stars": "(ref)"
+      },
+      "North_NonSix": {
+        "coef": -0.0825,
+        "p": 0.0,
+        "stars": "***"
+      },
+      "Central_NonSix": {
+        "coef": 0.0154,
+        "p": 0.5633,
+        "stars": ""
+      },
+      "South_NonSix": {
+        "coef": 0.0645,
+        "p": 0.0145,
+        "stars": "**"
+      },
+      "East": {
+        "coef": -0.0385,
+        "p": 0.2595,
+        "stars": ""
+      },
+      "Islands": {
+        "coef": 0.2737,
+        "p": 0.0071,
+        "stars": "***"
+      }
+    }
+  },
+  "M3": {
+    "n": 110551,
+    "r2": 0.3346,
+    "eligible_main": -0.3539,
+    "eligible_main_p": 0.0,
+    "did_coef": -0.3262,
+    "did_p": 0.0,
+    "did_ci": [
+      -0.4378,
+      -0.2145
+    ],
+    "did_pct": -27.8
+  },
+  "M4": {
+    "n": 124218,
+    "r2": 0.3619,
+    "def_count": -0.0028,
+    "def_count_p": 0.7851,
+    "panel_dummy": 0.5993,
+    "panel_dummy_p": 0.0
+  },
+  "M5": {
+    "n": 40240,
+    "r2": 0.3842,
+    "any_ntu": -0.0271,
+    "any_ntu_p": 0.4108,
+    "any_nccu": -0.0183,
+    "any_nccu_p": 0.5366,
+    "any_soochow": -0.0841,
+    "any_soochow_p": 0.0152
+  }
+}

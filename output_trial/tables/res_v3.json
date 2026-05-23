@@ -1,0 +1,419 @@
+{
+ "short_share_of_imprison": [
+  {
+   "year": 2011,
+   "ineligible": 0.287,
+   "eligible": 0.405,
+   "src": "xlsx"
+  },
+  {
+   "year": 2012,
+   "ineligible": 0.288,
+   "eligible": 0.42,
+   "src": "xlsx"
+  },
+  {
+   "year": 2013,
+   "ineligible": 0.272,
+   "eligible": 0.474,
+   "src": "xlsx"
+  },
+  {
+   "year": 2014,
+   "ineligible": 0.26,
+   "eligible": 0.476,
+   "src": "xlsx"
+  },
+  {
+   "year": 2015,
+   "ineligible": 0.253,
+   "eligible": 0.458,
+   "src": "xlsx"
+  },
+  {
+   "year": 2016,
+   "ineligible": 0.26,
+   "eligible": 0.443,
+   "src": "xlsx"
+  },
+  {
+   "year": 2017,
+   "ineligible": 0.264,
+   "eligible": 0.437,
+   "src": "xlsx"
+  },
+  {
+   "year": 2018,
+   "ineligible": 0.224,
+   "eligible": 0.399,
+   "src": "xlsx"
+  },
+  {
+   "year": 2019,
+   "ineligible": 0.244,
+   "eligible": 0.456,
+   "src": "xlsx"
+  },
+  {
+   "year": 2020,
+   "ineligible": 0.257,
+   "eligible": 0.501,
+   "src": "xlsx"
+  },
+  {
+   "year": 2021,
+   "ineligible": 0.321,
+   "eligible": 0.58,
+   "src": "xlsx"
+  },
+  {
+   "year": 2022,
+   "ineligible": 0.467,
+   "eligible": 0.85,
+   "src": "DB"
+  },
+  {
+   "year": 2023,
+   "ineligible": 0.247,
+   "eligible": 0.57,
+   "src": "xlsx"
+  },
+  {
+   "year": 2024,
+   "ineligible": 0.423,
+   "eligible": 0.807,
+   "src": "DB"
+  }
+ ],
+ "p_short_all": [
+  {
+   "year": 2011,
+   "ineligible": 0.28,
+   "eligible": 0.395,
+   "src": "xlsx"
+  },
+  {
+   "year": 2012,
+   "ineligible": 0.279,
+   "eligible": 0.409,
+   "src": "xlsx"
+  },
+  {
+   "year": 2013,
+   "ineligible": 0.264,
+   "eligible": 0.462,
+   "src": "xlsx"
+  },
+  {
+   "year": 2014,
+   "ineligible": 0.243,
+   "eligible": 0.452,
+   "src": "xlsx"
+  },
+  {
+   "year": 2015,
+   "ineligible": 0.242,
+   "eligible": 0.447,
+   "src": "xlsx"
+  },
+  {
+   "year": 2016,
+   "ineligible": 0.254,
+   "eligible": 0.435,
+   "src": "xlsx"
+  },
+  {
+   "year": 2017,
+   "ineligible": 0.26,
+   "eligible": 0.431,
+   "src": "xlsx"
+  },
+  {
+   "year": 2018,
+   "ineligible": 0.22,
+   "eligible": 0.395,
+   "src": "xlsx"
+  },
+  {
+   "year": 2019,
+   "ineligible": 0.241,
+   "eligible": 0.452,
+   "src": "xlsx"
+  },
+  {
+   "year": 2020,
+   "ineligible": 0.237,
+   "eligible": 0.454,
+   "src": "xlsx"
+  },
+  {
+   "year": 2021,
+   "ineligible": 0.167,
+   "eligible": 0.277,
+   "src": "xlsx"
+  },
+  {
+   "year": 2022,
+   "ineligible": 0.379,
+   "eligible": 0.501,
+   "src": "DB"
+  },
+  {
+   "year": 2023,
+   "ineligible": 0.131,
+   "eligible": 0.268,
+   "src": "xlsx"
+  },
+  {
+   "year": 2024,
+   "ineligible": 0.337,
+   "eligible": 0.494,
+   "src": "DB"
+  }
+ ],
+ "short_did": [
+  0.2688,
+  0.0225,
+  0.0,
+  178432
+ ],
+ "school_by_crime": {
+  "不能安全駕駛": {
+   "N": 9409,
+   "N_ntu": 2326,
+   "ntu": [
+    0.039,
+    0.017
+   ],
+   "nccu": [
+    0.05,
+    0.013
+   ]
+  },
+  "傷害": {
+   "N": 3323,
+   "N_ntu": 1339,
+   "ntu": [
+    0.031,
+    0.497
+   ],
+   "nccu": [
+    0.076,
+    0.059
+   ]
+  },
+  "其他": {
+   "N": 21580,
+   "N_ntu": 4906,
+   "ntu": [
+    0.003,
+    0.865
+   ],
+   "nccu": [
+    0.033,
+    0.29
+   ]
+  },
+  "多個類別": {
+   "N": 3298,
+   "N_ntu": 815,
+   "ntu": [
+    0.02,
+    0.594
+   ],
+   "nccu": [
+    0.023,
+    0.597
+   ]
+  },
+  "妨害性自主": {
+   "N": 858,
+   "N_ntu": 216,
+   "ntu": [
+    0.021,
+    0.653
+   ],
+   "nccu": [
+    -0.034,
+    0.527
+   ]
+  },
+  "搶奪暨強盜": {
+   "N": 347,
+   "N_ntu": 69,
+   "ntu": [
+    -0.031,
+    0.674
+   ],
+   "nccu": [
+    -0.003,
+    0.964
+   ]
+  },
+  "槍砲": {
+   "N": 418,
+   "N_ntu": 90,
+   "ntu": [
+    -0.03,
+    0.663
+   ],
+   "nccu": [
+    0.016,
+    0.894
+   ]
+  },
+  "毒品": {
+   "N": 3990,
+   "N_ntu": 1015,
+   "ntu": [
+    -0.012,
+    0.706
+   ],
+   "nccu": [
+    -0.006,
+    0.908
+   ]
+  },
+  "竊盜": {
+   "N": 752,
+   "N_ntu": 170,
+   "ntu": [
+    0.029,
+    0.739
+   ],
+   "nccu": [
+    0.017,
+    0.868
+   ]
+  },
+  "肇事逃逸": {
+   "N": 4441,
+   "N_ntu": 940,
+   "ntu": [
+    -0.008,
+    0.73
+   ],
+   "nccu": [
+    0.024,
+    0.228
+   ]
+  },
+  "詐欺": {
+   "N": 1258,
+   "N_ntu": 339,
+   "ntu": [
+    -0.007,
+    0.948
+   ],
+   "nccu": [
+    0.007,
+    0.928
+   ]
+  }
+ },
+ "dispersion": {
+  "table": [
+   {
+    "crime": "不能安全駕駛",
+    "N": 24934,
+    "log_dispersion_SD": 0.042,
+    "log_range": 0.114,
+    "six_median": 6.0,
+    "six_logmean": 1.753,
+    "stat_max_median": 0.0
+   },
+   {
+    "crime": "傷害",
+    "N": 11973,
+    "log_dispersion_SD": 0.029,
+    "log_range": 0.084,
+    "six_median": 5.0,
+    "six_logmean": 1.855,
+    "stat_max_median": 360.0
+   },
+   {
+    "crime": "其他",
+    "N": 65918,
+    "log_dispersion_SD": 0.073,
+    "log_range": 0.214,
+    "six_median": 6.0,
+    "six_logmean": 1.932,
+    "stat_max_median": 60.0
+   },
+   {
+    "crime": "多個類別",
+    "N": 23805,
+    "log_dispersion_SD": 0.158,
+    "log_range": 0.468,
+    "six_median": 14.0,
+    "six_logmean": 2.814,
+    "stat_max_median": 360.0
+   },
+   {
+    "crime": "妨害性自主",
+    "N": 7643,
+    "log_dispersion_SD": 0.127,
+    "log_range": 0.343,
+    "six_median": 20.0,
+    "six_logmean": 2.893,
+    "stat_max_median": 120.0
+   },
+   {
+    "crime": "槍砲",
+    "N": 8369,
+    "log_dispersion_SD": 0.128,
+    "log_range": 0.343,
+    "six_median": 36.0,
+    "six_logmean": 3.12,
+    "stat_max_median": 360.0
+   },
+   {
+    "crime": "殺人",
+    "N": 1634,
+    "log_dispersion_SD": 0.16,
+    "log_range": 0.391,
+    "six_median": 74.0,
+    "six_logmean": 4.176,
+    "stat_max_median": 360.0
+   },
+   {
+    "crime": "毒品",
+    "N": 31287,
+    "log_dispersion_SD": 0.253,
+    "log_range": 0.672,
+    "six_median": 22.0,
+    "six_logmean": 2.979,
+    "stat_max_median": 360.0
+   },
+   {
+    "crime": "竊盜",
+    "N": 2563,
+    "log_dispersion_SD": 0.074,
+    "log_range": 0.202,
+    "six_median": 7.0,
+    "six_logmean": 2.033,
+    "stat_max_median": 60.0
+   },
+   {
+    "crime": "肇事逃逸",
+    "N": 13769,
+    "log_dispersion_SD": 0.034,
+    "log_range": 0.084,
+    "six_median": 7.0,
+    "six_logmean": 2.128,
+    "stat_max_median": 36.0
+   },
+   {
+    "crime": "詐欺",
+    "N": 4981,
+    "log_dispersion_SD": 0.068,
+    "log_range": 0.165,
+    "six_median": 12.0,
+    "six_logmean": 2.369,
+    "stat_max_median": 60.0
+   }
+  ],
+  "rho_severity": 0.818,
+  "rho_statmax": 0.616
+ }
+}

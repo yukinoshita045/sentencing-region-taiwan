@@ -1,0 +1,31 @@
+# ── 大型資料檔 ──────────────────────────────────────
+case_laws.db
+data/main.csv
+data/main_full.csv
+2011_2024_crime_category_v4.1.2_with2022.csv
+
+# ── 個人筆記 / 草稿 ─────────────────────────────────
+claude.md
+slide.txt
+修正文檔_v2.md
+修正文檔_v3.md
+slide_final_backup.tex
+law-econ-infra.wiki/
+
+# ── LaTeX 中間產物 ───────────────────────────────────
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.synctex.gz
+
+# ── Python ──────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# ── macOS ────────────────────────────────────────────
+.DS_Store

@@ -1,0 +1,59 @@
+{
+ "region_court_dispersion": [
+  {
+   "region": "中部",
+   "count": 8,
+   "mean": 0.4364,
+   "std": 0.2941,
+   "min": 0.1469,
+   "max": 0.862,
+   "within_range": 0.715
+  },
+  {
+   "region": "六都",
+   "count": 16,
+   "mean": 0.4044,
+   "std": 0.2275,
+   "min": 0.1339,
+   "max": 0.7663,
+   "within_range": 0.6324
+  },
+  {
+   "region": "北部",
+   "count": 6,
+   "mean": 0.3118,
+   "std": 0.2331,
+   "min": 0.0917,
+   "max": 0.6673,
+   "within_range": 0.5757
+  },
+  {
+   "region": "南部",
+   "count": 4,
+   "mean": 0.4343,
+   "std": 0.2194,
+   "min": 0.1979,
+   "max": 0.6298,
+   "within_range": 0.432
+  },
+  {
+   "region": "東部",
+   "count": 4,
+   "mean": 0.3634,
+   "std": 0.2359,
+   "min": 0.1502,
+   "max": 0.5772,
+   "within_range": 0.427
+  },
+  {
+   "region": "離島",
+   "count": 6,
+   "mean": 0.7208,
+   "std": 0.5006,
+   "min": 0.2212,
+   "max": 1.2749,
+   "within_range": 1.0537
+  }
+ ],
+ "between_share": 0.1606
+}

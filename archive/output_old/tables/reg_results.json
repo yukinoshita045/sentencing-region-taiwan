@@ -1,0 +1,67 @@
+{
+  "M1": {
+    "n": 199936,
+    "r2": 0.2975,
+    "coefs": {
+      "SixCities": {
+        "coef": 0.0,
+        "p": null,
+        "stars": "(ref)"
+      },
+      "North_NonSix": {
+        "coef": -0.0638,
+        "p": 0.0035,
+        "stars": "***"
+      },
+      "Central_NonSix": {
+        "coef": 0.0099,
+        "p": 0.6999,
+        "stars": ""
+      },
+      "South_NonSix": {
+        "coef": 0.0666,
+        "p": 0.0455,
+        "stars": "**"
+      },
+      "East": {
+        "coef": -0.0288,
+        "p": 0.0864,
+        "stars": "*"
+      },
+      "Islands": {
+        "coef": 0.0569,
+        "p": 0.1303,
+        "stars": ""
+      }
+    }
+  },
+  "M3": {
+    "n": 187871,
+    "r2": 0.3493,
+    "elig_main": -0.488,
+    "elig_main_p": 0.0,
+    "did": -0.4009,
+    "did_p": 0.0,
+    "did_ci": [
+      -0.4657,
+      -0.3361
+    ],
+    "did_pct": -33.0
+  },
+  "M4": {
+    "n": 199936,
+    "r2": 0.3964,
+    "def_count": -0.0139,
+    "def_count_p": 0.0016,
+    "panel_dummy": 0.9035,
+    "panel_dummy_p": 0.0
+  },
+  "M5": {
+    "n": 59104,
+    "r2": 0.3973,
+    "any_ntu": 0.059,
+    "any_ntu_p": 0.0734,
+    "any_nccu": 0.0578,
+    "any_nccu_p": 0.0501
+  }
+}

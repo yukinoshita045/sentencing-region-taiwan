@@ -1,0 +1,511 @@
+% ============================================================
+% slide_final.tex — 期末報告 Beamer Slide
+% Sentencing Across Regions — Evidence from Taiwan's Criminal Courts
+%
+% 【數字來源】src/main_analysis_trial.py + src/final_figures.py（清理後資料）
+%   N_full = 124,218   M1 R²=0.324
+%   M3 log DID = −0.326*** (−27.8%)；event study：pre-trend 不平行
+%   ≤6月 LPM DID = +0.098***（se 0.0144）
+%   法院分解：地區間僅 9.2%
+%   裁量→離散度：Spearman ρ = −0.071（無系統關係）
+%   M5 學校：any_ntu/any_nccu 皆 ns
+% 【編譯】xelatex slide_final.tex
+% ============================================================
+
+\documentclass{beamer}
+\usetheme{Madrid}
+\usecolortheme{whale}
+
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\IfFontExistsTF{PingFang TC}{
+  \setCJKmainfont{PingFang TC}
+  \setCJKsansfont{PingFang TC}
+}{
+  \IfFontExistsTF{Noto Serif CJK TC}{
+    \setCJKmainfont{Noto Serif CJK TC}
+    \setCJKsansfont{Noto Sans CJK TC}
+  }{
+    \setCJKmainfont{AR PL UMing TW}
+  }
+}
+
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{adjustbox}
+\usepackage{colortbl}
+\usepackage{threeparttable}
+\usepackage{array}
+\usepackage{multirow}
+
+\definecolor{ntuBlue}{RGB}{0,47,108}
+\definecolor{highlight}{RGB}{255,220,0}
+\definecolor{alertRed}{RGB}{180,30,30}
+
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{footnote}{%
+  \parindent 1em\noindent\raggedright
+  \insertfootnotemark\insertfootnotetext\par}
+
+\AtBeginSection[]{
+  \begin{frame}
+    \tableofcontents[currentsection,sectionstyle=show/shaded,
+                     subsectionstyle=show/shaded/hide]
+  \end{frame}
+}
+
+\newcommand{\sig}[1]{\textcolor{alertRed}{\textbf{#1}}}
+\newcommand{\nsig}[1]{\textcolor{gray}{#1}}
+
+\title{Sentencing Across Regions:\\Evidence from Taiwan's Criminal Courts}
+\subtitle{跨領域統計數據分析入門 --- 期末報告}
+\author{B11303045 林鼎鈞 \and B11303112 王國瑜 \and B11303157 張語芯}
+\date{\today}
+
+% ============================================================
+\begin{document}
+% ============================================================
+
+\begin{frame}
+  \maketitle
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ============================================================
+\section{動機與研究問題}
+% ============================================================
+
+\begin{frame}{司法量刑應該一致——但真的嗎？}
+  \begin{itemize}
+    \item 司法制度的正當性基礎：\textbf{相同的罪應受相同的罰}
+    \item 台灣 22 間地方法院分布全台，法官人選、地方文化、
+          檢察起訴慣例\textbf{因地而異}
+    \item 2011--2024 年刑事判決：整體刑期長期緩降，2021 年前後是否有
+          \textbf{政策造成的結構改變}？
+  \end{itemize}
+  \vspace{0.5em}
+  \begin{alertblock}{核心研究問題（依本報告順序）}
+    \begin{enumerate}
+      \item \textbf{整體}：2021 後刑期變化，是「易科罰金擴大」的政策效果，
+            還是 COVID-19 的短期衝擊？
+      \item \textbf{地區}：控制罪名與時間後，地區量刑是否有系統性差異？
+            「地區」是正確的分析單位，還是其實是「法院」？
+      \item \textbf{罪名}：差異是否隨罪名而異？裁量空間大的罪名差異更大嗎？
+      \item \textbf{機制}：地區差異與\textbf{法官學校背景}有關嗎？
+    \end{enumerate}
+  \end{alertblock}
+\end{frame}
+
+% ============================================================
+\section{資料與方法}
+% ============================================================
+
+\begin{frame}{資料來源與樣本建構}
+  \begin{columns}
+    \column{0.55\textwidth}
+    \textbf{主資料集}
+    \begin{itemize}\small
+      \item 司法院事實型量刑資訊系統
+      \item 涵蓋 2011--2024 年地方法院刑事判決
+      \item 欄位：刑期、法院、犯罪類別、年份、被告數、法官、引用法條
+    \end{itemize}
+    \vspace{0.3em}
+    \textbf{篩選流程}
+    \begin{itemize}\small
+      \item \textbf{通常程序}：保留「訴／易字」，排除簡易庭（簡字）、
+            交通（交字）、金融（金字）
+      \item 排除刑訴 303/307/301/238 程序性終結案件
+      \item 排除「多個犯罪類別」（分類不明）
+      \item 保留 sent$=0$（無罪/緩刑/罰金），應變數用 $\log(\text{sent}+1)$
+      \item \textbf{最終分析 N $=$ 124,218}
+    \end{itemize}
+    \column{0.45\textwidth}
+    \textbf{地區分組（6 組）}\\[0.4em]
+    \begin{tabular}{lrr}
+      \hline
+      地區 & N & 平均(月) \\
+      \hline
+      六都（基準） & 83,095 & 30.0 \\
+      北部非六都   & 14,619 & 27.0 \\
+      中部非六都   & 13,093 & 26.8 \\
+      南部非六都   &  9,977 & 29.8 \\
+      東部         &  3,744 & 28.3 \\
+      離島         &    900 & 30.1 \\
+      \hline
+    \end{tabular}\\[0.5em]
+    \small DID 樣本（eligible 已知）：N $=$ 110,551\\[0.2em]
+    \small 法官學歷子樣本：N $=$ 40,240
+  \end{columns}
+\end{frame}
+
+\begin{frame}{方法：為什麼用 $\log(\text{sent}+1)$ 與 Cluster SE？}
+  \begin{columns}
+    \column{0.5\textwidth}
+    \textbf{應變數：$\log(\text{sent}+1)$}
+    \begin{itemize}\small
+      \item 刑期高度右偏（0--1200 月）
+      \item $+1$ 讓 sent$=0$（無罪/緩刑）可納入
+      \item 係數近似百分比效應：\\
+        $\hat\beta=-0.083 \Rightarrow e^{\hat\beta}-1\approx-8\%$
+    \end{itemize}
+    \column{0.5\textwidth}
+    \textbf{Cluster SE by court（45 群）}
+    \begin{itemize}\small
+      \item 同一法院案件共享法院文化、法官組成 → 殘差院內相關
+      \item 不修正會\textbf{低估標準誤、誇大顯著性}
+      \item 全程採用，結論較保守
+    \end{itemize}
+  \end{columns}
+  \vspace{0.6em}
+  \begin{block}{共同迴歸骨架}
+    \[
+      \log(\text{sent}_i+1)=\alpha+\textstyle\sum_{r}\beta_r R_{ir}
+        +\delta_{c}\,(\text{罪名 FE})+\gamma_{t}\,(\text{年份 FE})+\varepsilon_i
+    \]
+  \end{block}
+\end{frame}
+
+% ============================================================
+\section{整體刑期變化：易科罰金 vs COVID}
+% ============================================================
+
+\begin{frame}{兩個競爭假說，兩種設計}
+  \textbf{2021 年前後刑期變化——背後是長期政策還是短期衝擊？}
+  \vspace{0.4em}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \begin{block}{H1｜長期政策效應}
+      \textbf{易科罰金擴大適用}：法官對「最重本刑 $\le 5$ 年」之罪，
+      是否\textbf{更傾向判 $\le 6$ 個月}（可易科長度）？\\[0.4em]
+      若是政策/實務變遷 → 比例\textbf{階梯式上移並持續}
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{block}{H2｜短期衝擊}
+      \textbf{COVID-19（2020--2021）}打亂法院運作、改變案件組成，
+      造成刑期\textbf{暫時}波動？\\[0.4em]
+      若是短期衝擊 → 應在 2020--2021 出現\textbf{脈衝後回落}
+    \end{block}
+  \end{columns}
+  \vspace{0.5em}
+  \begin{alertblock}{識別策略}
+    Treatment $=$ 可易科罪（最重本刑 $\le 5$ 年，由法條外生判定）；
+    Control $=$ 不可易科重罪。
+    以 \textbf{event study} 分辨「持續上移（政策）」與「單年脈衝（COVID）」。
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{先看 log 刑期 DID：顯著，但不可作因果}
+  \begin{columns}
+    \column{0.50\textwidth}
+    \begin{table}\small
+      \caption{log 刑期 DID（Cluster SE）}
+      \begin{tabular}{lcc}
+        \toprule
+        變數 & 係數 & Sig \\
+        \midrule
+        eligible（主效果）            & $-0.354$ & \sig{***} \\
+        \rowcolor{highlight}
+        \textbf{elig $\times$ post2021} & \textbf{$-0.326$} & \sig{***} \\
+        Region / Crime / Year FE       & \multicolumn{2}{c}{Yes} \\
+        N                              & \multicolumn{2}{c}{110,551} \\
+        $R^2$                          & \multicolumn{2}{c}{0.335} \\
+        \bottomrule
+      \end{tabular}
+    \end{table}
+    \small 95\% CI：$[-0.44,\,-0.21]$，看似「可易科組額外再輕」。
+    \column{0.50\textwidth}
+    \begin{alertblock}{但平行趨勢\textbf{不成立}}
+      Event study（基準 2020）顯示：\\
+      \textbf{2011--2018 前期係數全部顯著}（$+0.17\sim+0.52$）——
+      兩組刑期早在政策前就持續分歧。\\[0.3em]
+      $\Rightarrow$ 此 DID 係數捕捉的是\textbf{既有趨勢}，
+      \textbf{不能}解讀為 2021 政策或 COVID 的因果效應。
+    \end{alertblock}
+  \end{columns}
+  \vspace{0.3em}
+  \centering\small
+  \textbf{教訓：}顯著的 DID 係數，在 pre-trend 違反下沒有因果意義 → 必須換更貼近機制的設計。
+\end{frame}
+
+\begin{frame}{改用更貼近機制的應變數：判 $\le 6$ 個月的機率}
+  \begin{columns}[T]
+    \column{0.58\textwidth}
+      \includegraphics[width=\linewidth, height=0.72\textheight, keepaspectratio]%
+        {output_trial/figures/x_short_did.png}
+    \column{0.40\textwidth}
+      \small
+      \textbf{為什麼換？}易科機制是「先判 $\le 6$ 月，才可能易科」。
+      $1\{0<\text{sent}\le 6\}$ 直接對應政策施力點。\\[0.4em]
+      \textbf{左圖}：可易科組（藍）判 $\le 6$ 月比例 2021 後\\
+      明顯上升；不可易科重罪（紅）持續下降。\\[0.4em]
+      \textbf{右圖（event study）}：post 期係數
+      \textbf{多為正}（2021/22/24 約 $+0.07\sim+0.09$），\\
+      2023 短暫回落（資料年份差異），整體\\
+      \textbf{非單年脈衝} → 偏向\sig{長期政策}，而非純 COVID。\\[0.4em]
+      \textbf{LPM DID：}\\
+      elig$\times$post $=$ \sig{$+0.098$***}（se $0.014$）\\
+      $\Rightarrow$ 可易科組「判 $\le 6$ 月」機率\\多升約 \textbf{10 個百分點}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{H1 vs H2 小結}
+  \begin{itemize}
+    \item \textbf{log 刑期 DID（$-0.326$***）}：統計顯著，但 event study 證明
+          前期不平行 → \textbf{無因果意義}（方法論教訓）。
+    \item \textbf{$\le 6$ 月機率（$+0.098$***）}：可易科組在 2021 後更常被判
+          可易科長度，且效果\textbf{持續到 2024}。
+    \item \textbf{持續性}支持 H1（長期政策/實務變遷）多於 H2（COVID 單年脈衝）；
+          但兩者同期，無法\textbf{完全}分離。
+    \item[$\Rightarrow$] \textbf{結論：}2021 後的變化，主要是\textbf{易科罰金相關的量刑實務上移}，
+          而非單純 COVID 暫時效應；但需謹慎，非乾淨的因果識別。
+  \end{itemize}
+\end{frame}
+
+% ============================================================
+\section{地區量刑差異}
+% ============================================================
+
+\begin{frame}{M1：控制罪名與時間後的地區效應}
+  \begin{columns}
+    \column{0.52\textwidth}
+    \begin{table}\small
+      \caption{M1 地區效應（Cluster SE，基準：六都）}
+      \begin{tabular}{lcc}
+        \toprule
+        地區 & 係數 & Sig \\
+        \midrule
+        北部非六都  & $-0.083$ & \sig{***} \\
+        中部非六都  & $+0.015$ & \nsig{ns} \\
+        南部非六都  & $+0.065$ & \sig{**}  \\
+        東部        & $-0.039$ & \nsig{ns} \\
+        離島        & $+0.274$ & \sig{***} \\
+        \midrule
+        Crime / Year FE & \multicolumn{2}{c}{Yes} \\
+        N   & \multicolumn{2}{c}{124,218} \\
+        $R^2$ & \multicolumn{2}{c}{0.324} \\
+        \bottomrule
+      \end{tabular}
+    \end{table}
+    \column{0.48\textwidth}
+    \includegraphics[width=\linewidth]{output_trial/figures/m1_region_forest.png}
+  \end{columns}
+  \vspace{0.2em}
+  \small \textbf{北部非六都} $-8\%$***（偏輕）、\textbf{南部非六都} $+6.7\%$**（偏重）、
+  \textbf{離島} $+31.5\%$***（偏重）；中部、東部不顯著。
+\end{frame}
+
+\begin{frame}{深挖：地區只是冰山一角}
+  \begin{columns}[T]
+    \column{0.54\textwidth}
+      \includegraphics[width=\linewidth, height=0.74\textheight, keepaspectratio]%
+        {output_trial/figures/x_court_forest.png}
+    \column{0.44\textwidth}
+      \textbf{法院固定效果變異分解}\\（控 Crime + Year FE，44 間地院）\\[0.5em]
+      \begin{block}{關鍵發現}
+        \begin{itemize}\small
+          \item 地區間（between-region）：\\
+                只佔 \sig{\textbf{9.2\%}}
+          \item 地區內、法院之間：\\
+                佔 \textbf{90.8\%}
+        \end{itemize}
+      \end{block}
+      \vspace{0.3em}
+      \small
+      $\Rightarrow$ 量刑差異的主體是\textbf{個別法院（法院文化）}；
+      「地區」只是其中一個\textbf{很小}的可解釋維度。\\[0.3em]
+      $\Rightarrow$ 同一地區內部，法院之間差距甚至可達 1 個 log 單位
+      （如離島三院彼此差距大）。
+  \end{columns}
+\end{frame}
+
+% ============================================================
+\section{罪名異質性}
+% ============================================================
+
+\begin{frame}{各罪名的地區效應（跨年一致歸一化）}
+  \begin{columns}[T]
+    \column{0.60\textwidth}
+      \includegraphics[width=\linewidth, height=0.74\textheight, keepaspectratio]%
+        {output_trial/figures/x_crime_heatmap.png}
+    \column{0.38\textwidth}
+      \textbf{穩健型態：}
+      \begin{itemize}\small
+        \item \textbf{南部非六都}：\\
+              搶奪強盜、妨害性自主\\\textbf{偏重}（暴力/性罪名）
+        \vspace{0.3em}
+        \item \textbf{東部}：\\
+              殺人、詐欺\textbf{偏輕}
+        \vspace{0.3em}
+        \item \textbf{毒品}：周邊地區\\（離島）偏重
+        \vspace{0.3em}
+        \item \textbf{離島}：多數格 N 過小\\（以「—」標示），僅毒品/\\傷害可解讀
+      \end{itemize}
+      \footnotesize $\bullet\,p<0.05$；數字$=$係數（vs 六都）
+  \end{columns}
+\end{frame}
+
+\begin{frame}{裁量空間愈大，地區差異愈大嗎？——資料說「不」}
+  \begin{columns}[T]
+    \column{0.60\textwidth}
+      \includegraphics[width=\linewidth, height=0.72\textheight, keepaspectratio]%
+        {output_trial/figures/x_dispersion.png}
+    \column{0.38\textwidth}
+      \small
+      \textbf{假說：}重罪／法定裁量空間大 $\Rightarrow$ 地區差異大\\[0.4em]
+      \textbf{測量（尺度無關）：}\\
+      離散度 $=$ 各地區 log 係數的標準差\\
+      （百分比尺度，排除「刑期大 → 月數差自然大」的機械效果）\\[0.4em]
+      \textbf{結果：}\\
+      Spearman $\rho=\textbf{-0.071}$ \\（嚴重度 vs 離散度，近乎為零且略負）\\[0.4em]
+      \begin{itemize}\footnotesize
+        \item \textbf{詐欺}離散度最高，卻是中度嚴重罪 → 反例
+        \item[$\Rightarrow$] 地區差異\textbf{不是}嚴重度的函數，而是\textbf{各罪名特定}
+      \end{itemize}
+      \scriptsize\textit{（誠實修正：早期版本因用「月數」離散度而出現假性正相關）}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+\section{機制：法官學校假說}
+% ============================================================
+
+\begin{frame}{假說與三步驟驗證}
+  \begin{block}{Judge School Channel}
+    若台大／政大畢業法官偏向較重（或較輕）量刑，且\textbf{集中於特定地區}，
+    則可能\textbf{解釋部分地區差異}。
+  \end{block}
+  \vspace{0.4em}
+  \textbf{三步驟：}
+  \begin{enumerate}
+    \item \textbf{M4}：先加案件複雜度（被告數、合議庭）
+          → 確認地區效應不是案件組成 artifact
+    \item \textbf{M5}：加入學校 dummy（台大/政大/東吳）
+          → 學校效應本身是否顯著？
+    \item \textbf{M6（中介檢驗）}：比較 M4 與 M5 的地區係數\\
+          縮小 $\ge 20\%$ $\Rightarrow$ 學校中介；$<5\%$ $\Rightarrow$ 學校無關
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{M4：地區效應不是案件組成造成的}
+  \begin{table}\small
+    \caption{M4 加入複雜度控制（Cluster SE，N $=$ 124,218，$R^2=0.362$）}
+    \begin{tabular}{lcll}
+      \toprule
+      變數 & 係數 & Sig & 解讀 \\
+      \midrule
+      def\_count   & $-0.003$ & \nsig{ns}  & 被告人數影響不顯著 \\
+      panel\_dummy & $+0.599$ & \sig{***}  & 合議庭比獨任重 $\sim$82\%（重大案件） \\
+      \midrule
+      地區效應 & \multicolumn{3}{l}{北部$-0.059$**、離島$+0.272$***（與 M1 結構一致）} \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \vspace{0.3em}
+  合議庭係數大，反映\textbf{重大案件由合議庭審理}的制度設計（非偏誤）。
+  加入複雜度後地區效應仍穩健 $\Rightarrow$ \textbf{不是案件組成 artifact}。
+\end{frame}
+
+\begin{frame}{M5/M6：學校不是地區差異的機制}
+  \begin{columns}
+    \column{0.54\textwidth}
+    \includegraphics[width=\linewidth]{output_trial/figures/m6_mediation.png}
+    \column{0.46\textwidth}
+    \begin{itemize}\small
+      \item \textbf{學校效應本身不顯著}\\
+            （M5）：any\_ntu $-0.027$ \nsig{ns}、\\
+            any\_nccu $-0.018$ \nsig{ns}
+      \item \textbf{中介檢驗}：加入學校後，\\地區係數變化多 $<5\%$\\
+            （離島 $+0.452\to+0.458$）
+      \vspace{0.4em}
+      \item[\sig{$\Rightarrow$}] 法官學校背景\\\textbf{不能解釋}地區量刑差異
+      \item[\sig{$\Rightarrow$}] 地區效應是\textbf{獨立}現象
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{分罪名看學校：方向不一致 + 與法院共線}
+  \begin{columns}[T]
+    \column{0.56\textwidth}
+      \includegraphics[width=\linewidth, height=0.70\textheight, keepaspectratio]%
+        {output_trial/figures/x_school_by_crime.png}
+    \column{0.42\textwidth}
+      \small
+      案件層級（含合議）any\_ntu / any\_nccu：
+      \begin{itemize}\footnotesize
+        \item 部分罪名顯著為\textbf{正}（殺人、毒品、傷害），
+              詐欺卻顯著為\textbf{負}
+        \item \textbf{方向不一致} → 不像系統性的學校偏好
+        \item any\_ntu 與\textbf{法院高度共線}（特定學校法官集中特定法院），
+              未控法官/法院 FE 時無法歸因
+        \item 總體 M5 為 \nsig{ns}
+      \end{itemize}
+      \vspace{0.3em}
+      $\Rightarrow$ 零星顯著多為\textbf{多重比較與共線}所致，
+      \textbf{非}學校對量刑的真實因果。
+  \end{columns}
+\end{frame}
+
+% ============================================================
+\section{結論}
+% ============================================================
+
+\begin{frame}{研究發現彙整}
+  \begin{table}\small
+    \begin{tabular}{cp{2.4cm}p{6.0cm}}
+      \toprule
+      RQ & 問題 & 結論 \\
+      \midrule
+      1 & 2021 變化：政策或 COVID？
+        & 偏向\textbf{易科罰金相關的長期實務上移}：可易科組「判 $\le 6$ 月」機率
+          2021 後持續升（LPM DID $+0.098$***）。log 刑期 DID 顯著但 pre-trend
+          不平行、無因果意義。 \\[0.3em]
+      2 & 地區差異存在嗎？
+        & \textbf{部分存在}：北部偏輕（$-8\%$***）、南部（$+6.7\%$**）與離島（$+31.5\%$***）偏重。
+          但\textbf{地區只佔法院間變異的 9.2\%}——真正的單位是\textbf{法院文化}。 \\[0.3em]
+      3 & 罪名異質性？
+        & \textbf{有，但非由嚴重度驅動}：南部暴力/性罪名偏重、毒品周邊偏重；
+          裁量空間與離散度\textbf{無系統關係}（$\rho=-0.07$）。 \\[0.3em]
+      4 & 法官學校是機制嗎？
+        & \textbf{否}：學校效應整體不顯著，加入後地區係數變化 $<5\%$；
+          分罪名方向不一致且與法院共線。 \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+\begin{frame}{政策意涵與研究限制}
+  \textbf{政策意涵：}
+  \begin{itemize}
+    \item \textbf{量刑差異的正確單位是「法院」而非「地區」}：地區只解釋 9.2\%，
+          改革應針對\textbf{個別法院文化}，而非粗略的城鄉/區域分類
+    \item 易科罰金相關實務確實讓輕罪更常落入可易科區間——
+          是壓縮輕罪刑期的有效槓桿，但須與 COVID 同期效應分開看待
+    \item 法官學校\textbf{非}差異根源——人事學歷不是有效政策槓桿
+    \item \textbf{方法論啟示：}顯著的 DID 係數在 pre-trend 違反下不可信；
+          換用貼近機制的應變數（$\le 6$ 月機率）才得到可信訊號
+  \end{itemize}
+  \vspace{0.3em}
+  \textbf{研究限制：}
+  \begin{itemize}\small
+    \item Eligibility 依法條判定，非個案層次；學校子樣本僅 34\%（選擇偏誤）
+    \item 未控制法官個體 FE（Judge FE）；360 月 cap 影響重罪迴歸
+    \item COVID-19 與易科罰金實務同期，難以\textbf{完全}分離
+  \end{itemize}
+  \vspace{0.2em}
+  \textbf{未來方向：}Judge/Court FE、Tobit、起訴求刑控制、Oaxaca 組成分解。
+\end{frame}
+
+\begin{frame}
+  \centering
+  \vspace{1.2em}
+  {\huge\textcolor{ntuBlue}{\textbf{Thank You!}}}\\[1.2em]
+  {\large 問題與討論}
+\end{frame}
+
+\end{document}
