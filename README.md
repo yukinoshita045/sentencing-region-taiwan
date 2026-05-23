@@ -1,31 +1,39 @@
-# 跨領域統計期末報告
-## 地區性對刑期的影響：來自台灣刑事法院的實證研究
+# 地區性對刑期的影響：來自台灣刑事法院的實證研究
 *Sentencing Across Regions: Evidence from Taiwan's Criminal Courts*
+
+> 跨領域統計數據分析入門 期末報告
 
 ---
 
 ## 研究問題
 
-台灣刑事法院的量刑結果，在控制犯罪類型與時間趨勢後，
-是否因地區不同而存在系統性差異？若有，這種差異是由「法官學校背景」所造成的嗎？
+1. 2021 年量刑變化是易科罰金政策（H1）還是 COVID-19 衝擊（H2）？
+2. 台灣各地區法院量刑是否有系統性差異？差異有多大？
+3. 罪名異質性：地區差異是否由犯罪嚴重程度驅動？
+4. 機制：法官學校背景是否能解釋地區量刑差異？
 
 ---
 
-## 資料說明
+## 主要發現
 
-| 欄位 | 說明 |
-|------|------|
-| `data/main.csv` | 主資料集，199,936 筆（刑期 > 0，地區可辨識） |
-| `法官 律師 教授 名錄_新.csv` | 法官學歷資料，用於比對學校 |
-| `case_laws.db` | 原始資料庫（SQLite） |
+| RQ | 結論 |
+|----|------|
+| 政策 vs COVID | LPM DID `+0.098***`：可易科組「判≤6月」機率 2021 後持續升，偏向長期政策效果 |
+| 地區差異 | 存在但有限：地區間只佔法院變異的 **9.2%**，真正單位是個別法院文化 |
+| 罪名異質性 | Spearman ρ = −0.071：裁量空間與離散度無系統關係 |
+| 學校機制 | 法官學校效應整體不顯著，地區係數變化 <5% |
 
-**地區分組：**
-- **六都**（基準組）：臺北、新北、桃園、臺中、臺南、高雄
-- **北部非六都**：基隆、新竹、宜蘭等
-- **中部非六都**：苗栗、彰化、南投、雲林等
-- **南部非六都**：嘉義、屏東等
-- **東部**：花蓮、臺東
-- **離島**：澎湖、金門、馬祖
+---
+
+## 資料來源
+
+- **2011–2020、2023**：xlsx（司法院公開資料）
+- **2021、2022、2024**：`case_laws.db`（SQLite，民國 110/111/113）
+- **法官學歷**：`法官 律師 教授 名錄_新.csv`（981 位）
+- 大型資料檔（`data/main.csv`、`data/main_full.csv`、`case_laws.db`）因超過 GitHub 限制未納入版控
+
+**地區分組（6組）：**
+六都（基準）、北部非六都、中部非六都、南部非六都、東部、離島
 
 ---
 
@@ -34,21 +42,40 @@
 ```
 .
 ├── src/
-│   ├── main_regression.py          ← 【主腳本】一鍵執行所有分析
-│   ├── shared.py                   ← 共用函數（載入資料、地區分類）
-│   ├── judge_school.py             ← 法官學校比對、加入特徵欄位
-│   ├── event_study.py              ← Event study（時間序列圖）
-│   ├── plot_judge_school.py        ← 法官學校地區分布圖
-│   └── regression_extended.py     ← （舊）M4/M5/M6 獨立腳本（已整入主腳本）
-├── output/
-│   ├── figures/                    ← 所有圖表輸出
-│   └── tables/                     ← 所有表格輸出（CSV, JSON）
-├── notebooks/
-│   └── main_analysis.ipynb         ← Jupyter 探索筆記
-├── slide_final.tex                 ← Beamer 投影片（xelatex 編譯）
+│   ├── build_full_dataset.py   ← 從 xlsx + DB 建立 main_full.csv
+│   ├── shared.py               ← 共用函數（載入、地區分類、程序案過濾）
+│   ├── main_analysis_trial.py  ← 主分析（M1–M6），輸出 output_trial/
+│   ├── final_figures.py        ← 投影片用圖（x_*.png）
+│   ├── judge_school.py         ← 法官學校比對
+│   ├── db_loader.py            ← SQLite 資料載入
+│   └── preprocessing/
+│       └── sentence_parser.py  ← 刑期字串解析
+├── output_trial/
+│   ├── figures/                ← 所有最終圖表
+│   └── tables/                 ← 迴歸結果 CSV/JSON
+├── slide_final.tex             ← Beamer 投影片（xelatex 編譯）
+├── slide_final.pdf             ← 編譯後 PDF
 └── data/
-    └── main.csv                    ← 主資料集
+    └── law_tables/             ← 各罪名法條對照表
 ```
+
+---
+
+## 執行方式
+
+```bash
+# 1. 建立完整資料集（需有 case_laws.db）
+python -m src.build_full_dataset
+
+# 2. 執行主分析、產生所有圖表
+python -m src.main_analysis_trial
+python -m src.final_figures
+
+# 3. 編譯投影片
+xelatex slide_final.tex
+```
+
+> 需要 Python 3.10+、pandas、numpy、statsmodels、matplotlib、scipy
 
 ---
 
